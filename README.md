@@ -161,22 +161,17 @@ Alterações no Dracula_OS-Theme se propagam ao tema Android ao rodar o script n
 
 ---
 
-### Sprints planejadas
+### Sprints
 
-Veja o `CHANGELOG.md` para progresso detalhado. Sprints ativas:
+Cada sprint tem arquivo próprio em `sprints/`. O índice mestre com ordem de execução, dependências e status fica em [SPRINT-ORDER.md](SPRINT-ORDER.md).
 
-| Sprint | Descrição | Status |
-|--------|-----------|--------|
-| HYP-1 | Bootstrap (estrutura, LICENSE, README, palette.json) | Em andamento |
-| HYP-2 | Dissecção do `Jiyan_Minimal_Base.mtz` | Próxima |
-| HYP-3 | Portar ícones do Dracula_OS-Theme | Planejada |
-| HYP-4 | Core `unpack_mtz.py` + `pack_and_sign.py` + `xml_parser.py` | Planejada |
-| HYP-5 | Injetores (systemui, miui.home, lockscreen, boot) | Planejada |
-| HYP-6 | CLI Rich + Click | Planejada |
-| HYP-7 | Validação em dispositivo Xiaomi real | Planejada |
-| HYP-8 | Release v0.1.0 + GitHub | Planejada |
-| HYP-9 (opcional) | CI com ruff/mypy/pytest | Backlog |
-| HYP-10 (opcional) | GUI desktop Tauri/Electron | Backlog |
+**Resumo rápido:**
+
+- HYP-1 (bootstrap) e HYP-2 (dissecção) estão **concluídas**.
+- HYP-4.5 (bypass do MTZ protegido) é **crítica** e bloqueia HYP-4, 5, 6, 7.
+- HYP-3 (portar ícones) é paralelizável e pode ser atacada a qualquer momento.
+- HYP-8 (release v0.1.0) é o critério de aceite inicial do projeto.
+- HYP-9 e HYP-10 são opcionais/backlog.
 
 ---
 
