@@ -9,6 +9,7 @@ venv/
 output/*
 !output/.gitkeep
 work/
+base_mtz/candidatos/
 *.log
 *.bak
 .DS_Store

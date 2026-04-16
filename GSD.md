@@ -12,11 +12,17 @@ Cada item abaixo deve ter contexto suficiente para ser atacado sem pensar. Se pe
 
 ### Crítica (bloqueia o resto do projeto)
 
-- [ ] **HYP-4.5 — Implementar `src/core/bypass_mtz.py`** (abordagem A)
-  - Próximo passo: criar arquivo vazio + copiar protótipo da sprint
-  - Arquivo de referência: `sprints/SPRINT-HYP-4.5-bypass-mtz.md`
-  - Tempo estimado: 2-4 horas
-  - Saída esperada: `python3 -c "from src.core.bypass_mtz import bypass_unpack; bypass_unpack(...)"` gera ≥18/22 arquivos extraídos
+- [ ] **HYP-4 — Implementar `src/core/pack_and_sign.py`** (roundtrip de .mtz)
+  - Próximo passo: criar função `pack_mtz(pasta_work, saida_mtz)` usando `zipfile.ZIP_STORED` para containers aninhados (requisito HyperOS) e `ZIP_DEFLATED` para description.xml
+  - Arquivo de referência: `sprints/SPRINT-HYP-4-core.md`
+  - Tempo estimado: 2-3 horas
+  - Saída esperada: `unpack → pack` do `Base_HyperOS3_Limpa.mtz` produz um `.mtz` idêntico (ou aplicável)
+  - Desbloqueado por: HYP-4.5 resolvida em 2026-04-16 via Abordagem D (Hyper Glass como base)
+
+- [ ] **HYP-4 — Implementar `src/core/xml_parser.py`** (injeção ARGB)
+  - Próximo passo: função `substituir_cores(xml_bytes, mapa_argb)` usando lxml
+  - Input esperado: `work/base_limpa/com.android.systemui/theme_values.xml` (após unpack)
+  - Tempo estimado: 1-2 horas
 
 ### Alta prioridade (destrava várias outras)
 
@@ -98,3 +104,4 @@ Ideias que não entram na v0.1.0 mas valem guardar.
 - **2026-04-16**: HYP-1 e HYP-2 concluídas; movidas para CHANGELOG. Aparecem aqui em contraste com "crítica" atual.
 - **2026-04-16**: Descoberta da proteção anti-extract do MTZ; HYP-4.5 criada como nova crítica.
 - **2026-04-16**: 10 sprints documentadas em arquivos separados em `sprints/`.
+- **2026-04-16**: HYP-4.5 **resolvida via Abordagem D** — adotado Hyper Glass como `Base_HyperOS3_Limpa.mtz` (37 arquivos, zero erros); `bypass_mtz.py` mantido como fallback. HYP-4 desbloqueada, virou nova crítica.

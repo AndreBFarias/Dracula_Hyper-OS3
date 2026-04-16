@@ -10,7 +10,7 @@ Este documento é o índice mestre das sprints do Dracula_Hyper-OS3. Mostra o es
 | HYP-2 | Dissecção do Jiyan Minimal.mtz | **Concluída** | [sprints/SPRINT-HYP-2-disseccao.md](sprints/SPRINT-HYP-2-disseccao.md) |
 | HYP-3 | Portar ícones do Dracula_OS-Theme | Pendente | [sprints/SPRINT-HYP-3-portar-icones.md](sprints/SPRINT-HYP-3-portar-icones.md) |
 | HYP-4 | Core `unpack/pack` + `xml_parser` | Pendente | [sprints/SPRINT-HYP-4-core.md](sprints/SPRINT-HYP-4-core.md) |
-| **HYP-4.5** | **Bypass do ZIP protegido** | **Crítica** | [sprints/SPRINT-HYP-4.5-bypass-mtz.md](sprints/SPRINT-HYP-4.5-bypass-mtz.md) |
+| **HYP-4.5** | **Bypass do ZIP protegido** | **Resolvida via Abordagem D** | [sprints/SPRINT-HYP-4.5-bypass-mtz.md](sprints/SPRINT-HYP-4.5-bypass-mtz.md) |
 | HYP-5 | Injetores (systemui, home, lockscreen, boot) | Pendente | [sprints/SPRINT-HYP-5-injetores.md](sprints/SPRINT-HYP-5-injetores.md) |
 | HYP-6 | CLI Rich + Click | Pendente | [sprints/SPRINT-HYP-6-cli.md](sprints/SPRINT-HYP-6-cli.md) |
 | HYP-7 | Validação em dispositivo/emulador | Pendente | [sprints/SPRINT-HYP-7-validacao.md](sprints/SPRINT-HYP-7-validacao.md) |
@@ -23,6 +23,7 @@ Este documento é o índice mestre das sprints do Dracula_Hyper-OS3. Mostra o es
 - **Concluída** — entregue e commitada
 - **Pendente** — planejada e pronta para iniciar
 - **Crítica** — bloqueia sprints seguintes
+- **Resolvida via Abordagem D** — sprint encerrada adotando fallback documentado (tema base alternativo)
 - **Parcial** — parcialmente entregue (ver detalhes no arquivo)
 - **Backlog** — desejável, não prioritária
 
@@ -33,9 +34,9 @@ HYP-1 (bootstrap)  [CONCLUÍDA]
    │
    ├──> HYP-2 (dissecção)  [CONCLUÍDA]
    │       │
-   │       └──> HYP-4.5 (bypass MTZ)  [CRÍTICA]
+   │       └──> HYP-4.5 (bypass MTZ)  [RESOLVIDA via Abordagem D]
    │                │
-   │                └──> HYP-4 (core)
+   │                └──> HYP-4 (core)  [desbloqueada — próxima]
    │                        │
    │                        └──> HYP-5 (injetores)
    │                                │

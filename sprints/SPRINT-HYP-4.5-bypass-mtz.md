@@ -1,8 +1,40 @@
 # SPRINT HYP-4.5 — Bypass do ZIP protegido (MTZ anti-extract)
 
-**Status**: Pendente (CRÍTICA)
-**Prioridade**: Bloqueadora de HYP-4, HYP-5, HYP-6, HYP-7
-**Estimativa**: 4-8 horas (depende da abordagem escolhida)
+**Status**: **Resolvida via Abordagem D** (2026-04-16)
+**Resultado**: Troca de tema base para `Hyper Glass` (miuithemer.com) — ZIP aberto, 37/37 arquivos extraíveis via `zipfile` padrão.
+**Prioridade original**: Bloqueadora de HYP-4, HYP-5, HYP-6, HYP-7
+**Tempo real gasto**: ~4 horas (abordagens A/C tentadas; D adotada quando A estagnou em 17/22)
+
+---
+
+## Resultado (2026-04-16)
+
+Abordagem A (parser manual via central directory) foi implementada em `src/core/bypass_mtz.py` (~220 linhas) e extraiu **17/22 arquivos** do Jiyan, com 14 CRCs inválidos. Os 5 arquivos faltantes eram justamente os críticos (`icons`, `com.android.systemui`, `miui.systemui.plugin`, `lockscreen`, `preview/en_US_lockscreen_0.jpg`). Causas identificadas:
+
+- Offsets da central directory mentem (shift de ~1003 bytes para todos, +5 adicional para o primeiro).
+- `compress_size` zerado no local header — valor real só no data descriptor `PK\x07\x08`.
+- Bytes fantasmas injetados entre header e dados (5+ bytes variáveis).
+- Falsos positivos de `PK\x07\x08` nos bytes DEFLATE comprimidos de arquivos grandes.
+
+Em vez de continuar polindo um parser que nunca atingiria 22/22 sem engenharia reversa profunda do formato protegido, ativamos a **Abordagem D** (tema base alternativo). Escolhido: **Hyper Glass** do miuithemer.com.
+
+| Métrica | Jiyan (via bypass) | Hyper Glass (via `zipfile`) |
+|---|---:|---:|
+| Arquivos nível 1 OK | 17/22 | 37/37 |
+| CRC válidos | 3 | 37 |
+| ZIPs aninhados acessíveis | 0 | 22 |
+| Cobertura SystemUI | bloqueada | 271 arquivos |
+
+Detalhes: `docs/BASE_SELECIONADA.md` e `docs/HYPER_GLASS_SPEC.md`.
+
+### Entregáveis finais
+
+- `src/core/bypass_mtz.py` — mantido como fallback histórico (chamado por `unpack_mtz.py` quando `zipfile` padrão falha). Útil se encontrarmos outros `.mtz` protegidos no futuro.
+- `src/core/unpack_mtz.py` — entrada primária: tenta `zipfile.extractall`, delega para `bypass_unpack` em `BadZipFile`.
+- `scripts/baixar_temas_hyperos.py` — baixa candidatos de temas abertos (Fase A desta transição).
+- `base_mtz/Base_HyperOS3_Limpa.mtz` — nova base primária do pipeline.
+
+Destrava: HYP-4 (core unpack/pack/xml_parser) pode começar.
 
 ---
 

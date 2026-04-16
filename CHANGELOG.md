@@ -3,7 +3,26 @@
 Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) + SemVer.
 
-## [Não lançado] — Sprint HYP-1 em andamento
+## [Não lançado] — Sprint HYP-4.5 resolvida via Abordagem D
+
+### Adicionado
+- `scripts/baixar_temas_hyperos.py` — baixa candidatos de temas HyperOS 3 abertos (MediaFire, Xiaomi Theme Store deeplinks reportados para download manual).
+- `src/core/unpack_mtz.py` — unpack com caminho feliz (`zipfile` padrão) e fallback automático para `bypass_mtz.bypass_unpack` em temas protegidos.
+- `src/core/bypass_mtz.py` — parser manual via central directory + scan de data descriptors. Extrai 17/22 do Jiyan protegido (14 com CRC inválido). Mantido como fallback histórico.
+- `base_mtz/Base_HyperOS3_Limpa.mtz` — nova base primária, derivada de Hyper Glass (miuithemer.com). 37 arquivos nível 1, 22 ZIPs aninhados, zero erros. Cobertura completa: `com.android.systemui`, `com.miui.home`, `icons`, `lockscreen`, `miui.systemui.plugin`, `aod`, `framework-res`, `com.android.settings`.
+- `docs/BASE_SELECIONADA.md` — documentação da proveniência, SHA256, cobertura XML.
+- `docs/HYPER_GLASS_SPEC.md` — inventário completo do tema base (gerado por `dissecar_mtz.py`).
+- `requirements.txt`: +`requests>=2.31` (para script de download).
+
+### Alterado
+- Sprint HYP-4.5 status: **Crítica** → **Resolvida via Abordagem D** (tema base alternativo).
+- GSD.md: HYP-4.5 sai da seção "Crítica"; próxima ação vira HYP-4 (core unpack/pack).
+
+### Preservado como fallback
+- `base_mtz/Jiyan_Minimal_Base.mtz` — artefato histórico e regressão do bypass.
+- `src/core/bypass_mtz.py` — chamado automaticamente quando `zipfile` padrão falha.
+
+## [Histórico] — Sprint HYP-1 em andamento
 
 ### Adicionado
 - Estrutura de diretórios completa: `base_mtz/`, `incoming_assets/{icons_app,ui_elements}/`, `src/{core,injectors}/`, `tests/`, `scripts/`, `output/`, `docs/`.
