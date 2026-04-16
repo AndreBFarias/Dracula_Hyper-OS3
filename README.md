@@ -46,7 +46,8 @@ Projeto em desenvolvimento. v0.1.0 cobre: dissecção do `.mtz`, injeção de pa
 ```
 dracula_hyperos_3/
 ├── base_mtz/
-│   └── Jiyan_Minimal_Base.mtz      # cavalo-de-troia validado
+│   ├── Base_HyperOS3_Limpa.mtz     # base primária (Hyper Glass, 37 arquivos)
+│   └── Jiyan_Minimal_Base.mtz      # artefato histórico + regressão do bypass
 ├── incoming_assets/
 │   ├── icons_app/                  # PNGs portados do Dracula_OS-Theme
 │   └── ui_elements/
@@ -54,7 +55,8 @@ dracula_hyperos_3/
 ├── src/
 │   ├── cli_main.py                 # Rich + Click
 │   ├── core/
-│   │   ├── unpack_mtz.py           # ZIP → work/
+│   │   ├── unpack_mtz.py           # zipfile padrão + fallback bypass
+│   │   ├── bypass_mtz.py           # parser manual para .mtz protegidos
 │   │   ├── pack_and_sign.py        # work/ → output/*.mtz (STORED)
 │   │   └── xml_parser.py           # lxml — injeção ARGB
 │   └── injectors/
@@ -65,12 +67,18 @@ dracula_hyperos_3/
 ├── tests/                          # pytest — roundtrip + XML parser
 ├── scripts/
 │   ├── dissecar_mtz.py             # inventário do base
+│   ├── baixar_temas_hyperos.py     # download candidatos HyperOS 3
+│   ├── baixar_theme_editor.sh      # editor oficial Xiaomi via Wine
+│   ├── emulador/                   # setup AVD + MTZ Tester
 │   ├── portar_icones_do_linux.py   # Dracula_OS-Theme → incoming_assets/
 │   └── build.sh                    # wrapper shell
 ├── output/                         # .mtz gerados (git-ignored)
 └── docs/
     ├── ARQUITETURA.md
-    ├── MTZ_SPEC.md                 # estrutura interna de um .mtz
+    ├── BASE_SELECIONADA.md         # proveniência da base atual
+    ├── HYPER_GLASS_SPEC.md         # inventário da base atual
+    ├── EMULADOR.md                 # setup Android AVD + MTZ Tester
+    ├── THEME_EDITOR_OFICIAL.md     # editor Xiaomi via Wine (backup)
     ├── LIQUID_GLASS.md             # DRM bypass + alpha channel
     ├── DRACULA_PALETTE.md
     └── MAPA_ANDROID.md             # Linux reverse-DNS → Android package
@@ -129,6 +137,25 @@ Se o HyperOS recusar por assinatura:
 - Alternativa sem root: intent hook descrito em [CONTEXTO.md](CONTEXTO.md)
 
 ---
+
+### Testar em emulador Android (sem Xiaomi físico)
+
+Para validar a estrutura do `.mtz` gerado sem precisar de um dispositivo Xiaomi, o projeto inclui infraestrutura de emulador Android Studio + MTZ Tester APK:
+
+```bash
+# Uma vez: instala cmdline-tools, SDK, imagem Android 14, cria AVD
+bash scripts/emulador/setup_avd.sh
+
+# Baixar MTZ Tester APK manualmente (APKMirror/Uptodown) para scripts/emulador/mtz_tester.apk
+# Depois:
+$ANDROID_HOME/emulator/emulator -avd dracula_hyperos3_test &
+bash scripts/emulador/instalar_mtz_tester.sh
+bash scripts/emulador/aplicar_tema.sh output/Dracula_HyperOS3_v0.1.0.mtz
+```
+
+O script captura screenshot em `output/emulador/`. Detalhes em [docs/EMULADOR.md](docs/EMULADOR.md).
+
+**Limitação**: emulador não é HyperOS real — valida estrutura e paleta, não comportamento específico Xiaomi (Liquid Glass, lockscreen dinâmico). Validação completa fica para HYP-7 em dispositivo físico.
 
 ### Preview no navegador (sem dispositivo físico)
 
