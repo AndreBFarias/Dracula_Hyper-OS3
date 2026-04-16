@@ -130,6 +130,23 @@ Se o HyperOS recusar por assinatura:
 
 ---
 
+### Preview no navegador (sem dispositivo físico)
+
+Antes de testar num Xiaomi real, você pode visualizar o design no navegador:
+
+```bash
+python3 scripts/gerar_mockup_html.py
+xdg-open output/mockup.html
+```
+
+O mockup inclui:
+- Wireframe de device Android com status bar, search, grid 4×N de apps e dock
+- Ícones reais puxados de `incoming_assets/icons_app/` ou fallback em `~/Desenvolvimento/Dracula_OS-Theme/dist/icons/Dracula-Icones/256x256/apps/`
+- Painel da paleta Dracula completa (RGB + ARGB)
+- `backdrop-filter: blur(20px)` no dock simulando Liquid Glass
+
+No Chrome/Firefox, use `Ctrl+Shift+M` para ativar Device Mode e selecionar "Pixel 7" ou "Galaxy S20 Ultra" para ver proporções corretas de Xiaomi.
+
 ### Integração com Dracula_OS-Theme
 
 Ícones do launcher HyperOS são gerados a partir dos PNGs do [Dracula_OS-Theme](https://github.com/AndreBFarias/Dracula_OS-Theme) via `scripts/portar_icones_do_linux.py`. O script:
