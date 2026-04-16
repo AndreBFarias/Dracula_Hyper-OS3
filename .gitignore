@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+output/*.mtz
+work/
+*.log
+*.bak
+.DS_Store
+README.old

@@ -1,0 +1,54 @@
+{
+  "_meta": {
+    "fonte": "https://draculatheme.com/contribute",
+    "versao": "1.0.0",
+    "notas": "Paleta oficial Dracula. ARGB usa alpha FF (opaco) por padrão. Para Liquid Glass (80% opaco) usar alpha CC. Para overlays bem translúcidos usar 80 (50%)."
+  },
+  "rgb": {
+    "background":    "#282a36",
+    "current_line":  "#44475a",
+    "selection":     "#44475a",
+    "foreground":    "#f8f8f2",
+    "comment":       "#6272a4",
+    "cyan":          "#8be9fd",
+    "green":         "#50fa7b",
+    "orange":        "#ffb86c",
+    "pink":          "#ff79c6",
+    "purple":        "#bd93f9",
+    "red":           "#ff5555",
+    "yellow":        "#f1fa8c"
+  },
+  "argb_opaco": {
+    "background":    "0xFF282A36",
+    "current_line":  "0xFF44475A",
+    "foreground":    "0xFFF8F8F2",
+    "comment":       "0xFF6272A4",
+    "cyan":          "0xFF8BE9FD",
+    "green":         "0xFF50FA7B",
+    "orange":        "0xFFFFB86C",
+    "pink":          "0xFFFF79C6",
+    "purple":        "0xFFBD93F9",
+    "red":           "0xFFFF5555",
+    "yellow":        "0xFFF1FA8C"
+  },
+  "argb_liquid_glass_80": {
+    "background":    "0xCC282A36",
+    "current_line":  "0xCC44475A",
+    "purple":        "0xCCBD93F9",
+    "pink":          "0xCCFF79C6"
+  },
+  "semantica_hyperos": {
+    "acento_primario":       "purple",
+    "acento_secundario":     "pink",
+    "alerta_erro":           "red",
+    "alerta_sucesso":        "green",
+    "alerta_atencao":        "yellow",
+    "link":                  "cyan",
+    "sombra_elevacao":       "orange",
+    "fundo_janela":          "background",
+    "fundo_controle":        "current_line",
+    "texto_primario":        "foreground",
+    "texto_secundario":      "comment",
+    "painel_liquid_glass":   "argb_liquid_glass_80.background"
+  }
+}

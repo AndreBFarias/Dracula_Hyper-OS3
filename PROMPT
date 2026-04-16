@@ -1,0 +1,32 @@
+Você é um Engenheiro de Software Sênior especializado em Engenharia Reversa de Android, Arquitetura de UI e Modding de Temas (HyperOS 3/MIUI).
+
+Sua missão é desenvolver o "Dracula HyperOS 3 Builder". Um utilitário CLI em Python que disseca um pacote de tema .mtz base, consome assets externos (da pasta incoming_assets), injeta a paleta Dracula forçando o motor "Liquid Glass" (blur de hardware) e recompila o pacote.
+
+DIRETRIZES DE ARQUITETURA E DESENVOLVIMENTO:
+
+MANIPULAÇÃO XML E INJEÇÃO DRACULA
+No arquivo systemui_patcher.py e xml_parser.py:
+
+Crie um dicionário com a paleta Dracula (ex: BG: #282a36, Pink: #ff79c6, Purple: #bd93f9).
+
+Itere sobre os arquivos theme_values.xml extraídos e substitua colorBackground, colorAccent, etc.
+
+LIQUID GLASS HACK: Para reativar o desfoque em hardware da MIUI, você deve forçar o canal Alpha ARGB. Converta o fundo #282a36 para algo como #D9282A36 (~85% opacidade) nas tags de status_bar_background e remova atributos solid que bloqueiam o engine de blur.
+
+A BOOTANIMATION ANIMADA
+No boot_generator.py:
+
+Fatie um arquivo .gif localizado na raiz em múltiplos .png dentro de uma pasta part0.
+
+Crie programaticamente um desc.txt no padrão Android (ex: 1080 2400 60\np 0 0 part0).
+
+Compacte o resultado em bootanimation.zip usando compressão ZIP_STORED (nível zero).
+
+MECÂNICA DE SUBSTITUIÇÃO E EMPACOTAMENTO
+
+No miui_home_patcher.py, cruze os nomes dos pacotes do Android (ex: com.whatsapp.png) contidos em incoming_assets/icons_app com os do pacote MTZ e substitua-os.
+
+No pack_and_sign.py, reempacote o arquivo resultante no formato .mtz garantindo que o description.xml não sofra alterações estruturais que disparem o bloqueio de DRM de terceiros.
+
+CONTRATO DE ENTREGA:
+Forneça os scripts CLI em Python (cli_main.py e módulos). Utilize tipagem estrita, logs de status usando a biblioteca rich e lidere a saída de erros usando blocos try/except robustos.
