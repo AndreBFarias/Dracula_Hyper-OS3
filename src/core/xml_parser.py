@@ -95,6 +95,112 @@ def substituir_cores(xml_path: Path, mapa_hex: dict[str, str]) -> int:
     return contagem_total
 
 
+def _hex_para_rgb(cor: str) -> tuple[int, int, int, int]:
+    """Decodifica `#AARRGGBB`, `#RRGGBB`, `0xAARRGGBB` em (a, r, g, b).
+
+    Alpha padrão `0xFF` se ausente. Case-insensitive.
+    """
+    s = cor.strip().lstrip("#").lower()
+    if s.startswith("0x"):
+        s = s[2:]
+    if len(s) == 6:
+        a, r, g, b = 255, int(s[0:2], 16), int(s[2:4], 16), int(s[4:6], 16)
+    elif len(s) == 8:
+        a = int(s[0:2], 16)
+        r = int(s[2:4], 16)
+        g = int(s[4:6], 16)
+        b = int(s[6:8], 16)
+    else:
+        raise ValueError(f"Formato de cor inválido: {cor}")
+    return a, r, g, b
+
+
+def _categoria_por_rgb(r: int, g: int, b: int) -> str:
+    """Classifica um triple RGB em categoria da paleta Dracula.
+
+    Retorna uma chave válida do `dracula_palette.rgb` (`background`,
+    `current_line`, `foreground`, `purple`, `pink`, `green`, `yellow`,
+    `cyan`, `orange`, `red`, `comment`). A classificação é empírica e
+    cobre os casos comuns em theme_values de HyperOS.
+    """
+    soma = r + g + b
+    dif_max = max(r, g, b) - min(r, g, b)
+
+    if dif_max < 25:
+        if soma < 180:
+            return "background"
+        if soma < 450:
+            return "current_line"
+        return "foreground"
+
+    if b > r and b > g:
+        if g > 150 and b > 200:
+            return "cyan"
+        return "purple"
+    if g > r and g > b:
+        return "green"
+    if r > g and r > b:
+        if g > 120 and b < 120:
+            return "orange"
+        if g < 100 and b > 100:
+            return "pink"
+        return "red"
+    if r > 200 and g > 200 and b < 150:
+        return "yellow"
+    if r < 150 and g < 150 and b > 120:
+        return "comment"
+    return "current_line"
+
+
+def mapear_cores_para_dracula(
+    cores: list[str],
+    paleta_rgb: dict[str, str],
+    forcar_alpha: str | None = None,
+    categoria_fixa: str | None = None,
+) -> dict[str, str]:
+    """Gera mapa `{cor_original: cor_dracula}` preservando alpha.
+
+    Args:
+        cores: lista de cores no formato `#AARRGGBB`, `#RRGGBB` ou `0x...`.
+        paleta_rgb: `dracula_palette.json["rgb"]`, ex.: `{"background": "#282a36", ...}`.
+        forcar_alpha: se fornecido (ex.: `"CC"` para Liquid Glass 80%),
+            sobrescreve o alpha original em TODAS as cores mapeadas. Use com
+            cautela — transforma opacos em translúcidos.
+        categoria_fixa: se fornecido, aplica essa categoria a todas as cores
+            (bypass da classificação heurística).
+
+    Returns:
+        Dict com chaves e valores em `#AARRGGBB` (caixa alta).
+    """
+    mapa: dict[str, str] = {}
+    for cor in cores:
+        try:
+            a, r, g, b = _hex_para_rgb(cor)
+        except ValueError:
+            continue
+        categoria = categoria_fixa or _categoria_por_rgb(r, g, b)
+        cor_nova_rgb = paleta_rgb.get(categoria)
+        if cor_nova_rgb is None:
+            continue
+        rgb_hex = cor_nova_rgb.lstrip("#").upper()
+        alpha = (forcar_alpha or f"{a:02X}").upper()
+        prefixo = "0x" if cor.lower().startswith("0x") else "#"
+        chave = _normalizar(cor)
+        valor = f"{prefixo}{alpha}{rgb_hex}"
+        mapa[chave] = valor
+    return mapa
+
+
+def extrair_cores_do_xml(xml_path: Path) -> list[str]:
+    """Retorna lista de cores únicas (formato `#AARRGGBB` ou `0x...`) no XML."""
+    texto = xml_path.read_text(encoding="utf-8", errors="ignore")
+    encontradas: set[str] = set()
+    for regex in (REGEX_COR_HEX, REGEX_COR_ARGB):
+        for match in regex.finditer(texto):
+            encontradas.add(_normalizar(match.group(0)))
+    return sorted(encontradas)
+
+
 def carregar_mapa_dracula(paleta_json: Path, fator_alpha: str = "FF") -> dict[str, str]:
     """Constrói um mapa {cor_mui_comum → cor_dracula} a partir de heurística.
 

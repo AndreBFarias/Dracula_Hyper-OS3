@@ -8,7 +8,11 @@ from pathlib import Path
 import pytest
 
 from src.core.xml_parser import (
+    _categoria_por_rgb,
+    _hex_para_rgb,
     carregar_mapa_dracula,
+    extrair_cores_do_xml,
+    mapear_cores_para_dracula,
     substituir_cores,
 )
 
@@ -116,3 +120,57 @@ def test_paleta_real_disponivel() -> None:
         assert chave.startswith("#FF")
         assert valor.startswith("#FF")
         assert len(valor) == 9
+
+
+def test_hex_para_rgb_formatos() -> None:
+    assert _hex_para_rgb("#FF282A36") == (0xFF, 0x28, 0x2A, 0x36)
+    assert _hex_para_rgb("#282A36") == (0xFF, 0x28, 0x2A, 0x36)
+    assert _hex_para_rgb("0xCC282A36") == (0xCC, 0x28, 0x2A, 0x36)
+    with pytest.raises(ValueError):
+        _hex_para_rgb("#XYZ")
+
+
+def test_categoria_preto_branco_cinza() -> None:
+    assert _categoria_por_rgb(0, 0, 0) == "background"
+    assert _categoria_por_rgb(20, 20, 20) == "background"
+    assert _categoria_por_rgb(80, 80, 80) == "current_line"
+    assert _categoria_por_rgb(240, 240, 240) == "foreground"
+
+
+def test_categoria_acentos() -> None:
+    assert _categoria_por_rgb(0x33, 0x82, 0xFF) == "purple"
+    assert _categoria_por_rgb(0xF2, 0x24, 0x24) == "red"
+    assert _categoria_por_rgb(0x43, 0xC7, 0x73) == "green"
+    assert _categoria_por_rgb(0xFF, 0xB8, 0x6C) == "orange"
+
+
+def test_mapear_cores_preserva_alpha() -> None:
+    paleta = {"background": "#282a36", "foreground": "#f8f8f2"}
+    mapa = mapear_cores_para_dracula(["#FF000000", "#99FFFFFF"], paleta)
+    assert mapa["#FF000000"] == "#FF282A36"
+    assert mapa["#99FFFFFF"] == "#99F8F8F2"
+
+
+def test_mapear_cores_forca_alpha() -> None:
+    paleta = {"background": "#282a36"}
+    mapa = mapear_cores_para_dracula(
+        ["#FF000000", "#80000000"], paleta, forcar_alpha="CC"
+    )
+    assert mapa["#FF000000"] == "#CC282A36"
+    assert mapa["#80000000"] == "#CC282A36"
+
+
+def test_extrair_cores_do_xml(tmp_path: Path) -> None:
+    xml = tmp_path / "x.xml"
+    xml.write_text(
+        '<?xml version="1.0"?><r>'
+        "<color>#FF282A36</color>"
+        "<color>#FF282A36</color>"
+        '<color value="0xCCBD93F9">texto</color>'
+        "</r>",
+        encoding="utf-8",
+    )
+    cores = extrair_cores_do_xml(xml)
+    assert "#FF282A36" in cores
+    assert "0xCCBD93F9" in cores
+    assert len(cores) == 2

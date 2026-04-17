@@ -12,17 +12,16 @@ Cada item abaixo deve ter contexto suficiente para ser atacado sem pensar. Se pe
 
 ### Crítica (bloqueia o resto do projeto)
 
-- [ ] **HYP-4 — Implementar `src/core/pack_and_sign.py`** (roundtrip de .mtz)
-  - Próximo passo: criar função `pack_mtz(pasta_work, saida_mtz)` usando `zipfile.ZIP_STORED` para containers aninhados (requisito HyperOS) e `ZIP_DEFLATED` para description.xml
-  - Arquivo de referência: `sprints/SPRINT-HYP-4-core.md`
+- [ ] **HYP-6 — Implementar `src/cli_main.py`** (Rich + Click)
+  - Próximo passo: orquestrar o pipeline unpack → injetores → pack com CLI colorida
+  - Subcomandos: `build`, `dissecar`, `emulador`, `baixar-base`
+  - Arquivo de referência: `sprints/SPRINT-HYP-6-cli.md`
   - Tempo estimado: 2-3 horas
-  - Saída esperada: `unpack → pack` do `Base_HyperOS3_Limpa.mtz` produz um `.mtz` idêntico (ou aplicável)
-  - Desbloqueado por: HYP-4.5 resolvida em 2026-04-16 via Abordagem D (Hyper Glass como base)
+  - Desbloqueado por: HYP-5 concluída em 2026-04-16
 
-- [ ] **HYP-4 — Implementar `src/core/xml_parser.py`** (injeção ARGB)
-  - Próximo passo: função `substituir_cores(xml_bytes, mapa_argb)` usando lxml
-  - Input esperado: `work/base_limpa/com.android.systemui/theme_values.xml` (após unpack)
-  - Tempo estimado: 1-2 horas
+- [ ] **HYP-3 — Criar `docs/MAPA_ANDROID.md`** (ainda paralelizável)
+  - 30 mapeamentos iniciais Linux reverse-DNS → Android package
+  - Desbloqueia `scripts/portar_icones_do_linux.py`
 
 ### Alta prioridade (destrava várias outras)
 
@@ -104,4 +103,6 @@ Ideias que não entram na v0.1.0 mas valem guardar.
 - **2026-04-16**: HYP-1 e HYP-2 concluídas; movidas para CHANGELOG. Aparecem aqui em contraste com "crítica" atual.
 - **2026-04-16**: Descoberta da proteção anti-extract do MTZ; HYP-4.5 criada como nova crítica.
 - **2026-04-16**: 10 sprints documentadas em arquivos separados em `sprints/`.
-- **2026-04-16**: HYP-4.5 **resolvida via Abordagem D** — adotado Hyper Glass como `Base_HyperOS3_Limpa.mtz` (37 arquivos, zero erros); `bypass_mtz.py` mantido como fallback. HYP-4 desbloqueada, virou nova crítica.
+- **2026-04-16**: HYP-4.5 **resolvida via Abordagem D** — adotado Hyper Glass como `Base_HyperOS3_Limpa.mtz` (37 arquivos, zero erros); `bypass_mtz.py` mantido como fallback. HYP-4 desbloqueada.
+- **2026-04-16**: HYP-4 **concluída** — unpack com descida em containers, pack com ZIP_STORED, xml_parser com lxml. 11 testes verdes. Roundtrip preserva 100% dos SHA256.
+- **2026-04-16**: HYP-5 **concluída** — 4 injetores (systemui, home, lockscreen, boot). Pipeline end-to-end gera Dracula_HyperOS3_teste.mtz com 239 cores substituídas em plugin, 23 backgrounds Liquid Glass, 911 cores no lockscreen. 33 testes verdes. HYP-6 é a nova crítica.

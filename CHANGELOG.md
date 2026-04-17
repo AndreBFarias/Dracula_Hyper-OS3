@@ -3,6 +3,29 @@
 Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) + SemVer.
 
+## [Não lançado] — Sprint HYP-5 concluída
+
+### Adicionado
+- `src/injectors/systemui_patcher.py` — `aplicar(work_dir, paleta, liquid_glass=True)` patcheia `com.android.systemui`, `miui.systemui.plugin`, `com.miui.home`, `com.android.settings`, `framework-res`, `framework-miui-res`. Classifica cada cor por proximidade RGB (background/foreground/acento) preservando alpha original; com `liquid_glass=True`, força alpha `0xCC` em backgrounds de painéis (`shade`, `panel`, `qs`, `volume`, `notification`).
+- `src/injectors/miui_home_patcher.py` — `aplicar(work_dir, icones_dir)` substitui PNGs em `icons/res/drawable-{hdpi,xhdpi,xxhdpi}/` pelos portados do Dracula_OS-Theme.
+- `src/injectors/lockscreen_patcher.py` — `aplicar(work_dir)` injeta cores Dracula em todos os XMLs do container `lockscreen/`. Injeção MAML de bateria dinâmica fica documentada para HYP-5.x futuro.
+- `src/injectors/boot_generator.py` — `gerar_bootanimation(gif, saida, fps)` converte GIF em `bootanimation.zip` no formato Android (desc.txt + part0/*.png, ZIP_STORED).
+- `src/core/xml_parser.py` estendido — `_hex_para_rgb`, `_categoria_por_rgb`, `mapear_cores_para_dracula`, `extrair_cores_do_xml`. Classificador heurístico aceita 11 categorias da paleta Dracula.
+- `tests/test_systemui_patcher.py` (4 testes), `tests/test_miui_home_patcher.py` (4 testes), `tests/test_lockscreen_patcher.py` (3 testes), `tests/test_boot_generator.py` (5 testes). `tests/test_xml_parser.py` estendido (+6 testes).
+
+### Verificação ponta-a-ponta em tema real
+- `Base_HyperOS3_Limpa.mtz` → unpack → injetores → pack → `Dracula_HyperOS3_teste.mtz`:
+  - 7 XMLs patched no SystemUI + 1 no lockscreen
+  - **239 cores substituídas** em `miui.systemui.plugin/theme_values.xml`
+  - **23 backgrounds** com alpha 0xCC (Liquid Glass efetivo)
+  - **911 cores substituídas** em `lockscreen/advance/manifest.xml`
+  - MTZ final 31 MB, 37/37 entradas em ZIP_STORED
+- `pytest tests/` → 33/33 passando em 3s.
+
+### Preservado para próximas sprints
+- Bateria dinâmica do lockscreen (MAML complexo) — marker no `lockscreen_patcher.py` + doc.
+- Assinatura/DRM bypass — continua em CONTEXTO.md para HYP-7.
+
 ## [Não lançado] — Sprint HYP-4 concluída
 
 ### Adicionado

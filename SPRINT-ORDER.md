@@ -11,7 +11,7 @@ Este documento é o índice mestre das sprints do Dracula_Hyper-OS3. Mostra o es
 | HYP-3 | Portar ícones do Dracula_OS-Theme | Pendente | [sprints/SPRINT-HYP-3-portar-icones.md](sprints/SPRINT-HYP-3-portar-icones.md) |
 | HYP-4 | Core `unpack/pack` + `xml_parser` | **Concluída** | [sprints/SPRINT-HYP-4-core.md](sprints/SPRINT-HYP-4-core.md) |
 | **HYP-4.5** | **Bypass do ZIP protegido** | **Resolvida via Abordagem D** | [sprints/SPRINT-HYP-4.5-bypass-mtz.md](sprints/SPRINT-HYP-4.5-bypass-mtz.md) |
-| HYP-5 | Injetores (systemui, home, lockscreen, boot) | Pendente | [sprints/SPRINT-HYP-5-injetores.md](sprints/SPRINT-HYP-5-injetores.md) |
+| HYP-5 | Injetores (systemui, home, lockscreen, boot) | **Concluída** | [sprints/SPRINT-HYP-5-injetores.md](sprints/SPRINT-HYP-5-injetores.md) |
 | HYP-6 | CLI Rich + Click | Pendente | [sprints/SPRINT-HYP-6-cli.md](sprints/SPRINT-HYP-6-cli.md) |
 | HYP-7 | Validação em dispositivo/emulador | Pendente | [sprints/SPRINT-HYP-7-validacao.md](sprints/SPRINT-HYP-7-validacao.md) |
 | HYP-8 | Release v0.1.0 + GitHub | Parcial | [sprints/SPRINT-HYP-8-release.md](sprints/SPRINT-HYP-8-release.md) |
@@ -38,9 +38,9 @@ HYP-1 (bootstrap)  [CONCLUÍDA]
    │                │
    │                └──> HYP-4 (core)  [CONCLUÍDA 2026-04-16]
    │                        │
-   │                        └──> HYP-5 (injetores)  [desbloqueada — próxima]
+   │                        └──> HYP-5 (injetores)  [CONCLUÍDA 2026-04-16]
    │                                │
-   │                                └──> HYP-6 (CLI)
+   │                                └──> HYP-6 (CLI)  [desbloqueada — próxima]
    │                                        │
    │                                        └──> HYP-7 (validação)
    │                                                │
