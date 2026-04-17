@@ -168,6 +168,15 @@ def main() -> int:
 
     resultados = [processar(c, args.destino) for c in candidatos]
 
+    base_oficial = args.destino.parent / "Base_HyperOS3_Limpa.mtz"
+    for r in resultados:
+        if r["slug"] == "hyper_glass" and r["status"] in ("baixado", "ja_existia"):
+            origem = Path(str(r["caminho"]))
+            if not base_oficial.exists() or sha256_de(base_oficial) != r["sha256"]:
+                import shutil
+                shutil.copy2(origem, base_oficial)
+                print(f"Base oficial regenerada: {base_oficial}")
+
     print("\n| Slug | Status | Tamanho | SHA256 (12 primeiros) | Motivo |")
     print("|---|---|---:|---|---|")
     for r in resultados:

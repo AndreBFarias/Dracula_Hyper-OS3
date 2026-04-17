@@ -3,6 +3,23 @@
 Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) + SemVer.
 
+## [Não lançado] — Sprint HYP-4 concluída
+
+### Adicionado
+- `src/core/pack_and_sign.py` — `empacotar(diretorio, mtz_saida)` que recompacta um diretório em `.mtz` com `ZIP_STORED` (formato HyperOS) e re-zipa cada container (`com.android.systemui`, `icons`, etc.) em ZIP STORED interno.
+- `src/core/xml_parser.py` — `substituir_cores(xml_path, mapa_hex)` usando `lxml`, case-insensitive, preservando ordem e atributos. Inclui `carregar_mapa_dracula(paleta_json)` com heurística de mapeamento de cores comuns para paleta Dracula.
+- `src/core/unpack_mtz.py` estendido — descompacta o `.mtz` e desce em cada ZIP aninhado, criando subpastas editáveis. Gera `.containers` manifesto para o pack saber o que reempacotar.
+- `tests/test_xml_parser.py` — 8 testes de substituição de cores (formatos `#AARRGGBB` e `0xAARRGGBB`, case insensitive, atributos, paleta real).
+- `tests/test_roundtrip.py` — 3 testes validando `unpack → pack → unpack` com preservação de checksums SHA256 e uso exclusivo de `ZIP_STORED`.
+- `.gitattributes` — marca `.mtz`/`.apk`/`.png`/`.jpg` como binary para proteção contra hooks de whitespace.
+
+### Alterado
+- `base_mtz/Base_HyperOS3_Limpa.mtz` **removido do tracking**. Regenerado automaticamente por `scripts/baixar_temas_hyperos.py --so-hyper-glass` (copia de `candidatos/hyper_glass.mtz` para a raiz de `base_mtz/`). Motivo: pre-commit hook global aplicou whitespace-fix no binário e corrompeu 2068 bytes.
+
+### Verificação
+- `pytest tests/` → 11/11 passando.
+- Roundtrip em `Base_HyperOS3_Limpa.mtz`: 37 arquivos nível 1 preservados, todos os SHA256 idênticos após unpack → pack → unpack.
+
 ## [Não lançado] — Sprint HYP-4.5 resolvida via Abordagem D
 
 ### Adicionado

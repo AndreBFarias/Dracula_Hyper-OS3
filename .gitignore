@@ -10,6 +10,7 @@ output/*
 !output/.gitkeep
 work/
 base_mtz/candidatos/
+base_mtz/Base_HyperOS3_Limpa.mtz
 *.log
 *.bak
 .DS_Store
