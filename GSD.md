@@ -12,12 +12,11 @@ Cada item abaixo deve ter contexto suficiente para ser atacado sem pensar. Se pe
 
 ### Crítica (bloqueia o resto do projeto)
 
-- [ ] **HYP-6 — Implementar `src/cli_main.py`** (Rich + Click)
-  - Próximo passo: orquestrar o pipeline unpack → injetores → pack com CLI colorida
-  - Subcomandos: `build`, `dissecar`, `emulador`, `baixar-base`
-  - Arquivo de referência: `sprints/SPRINT-HYP-6-cli.md`
-  - Tempo estimado: 2-3 horas
-  - Desbloqueado por: HYP-5 concluída em 2026-04-16
+- [ ] **HYP-7 — Validar tema gerado no emulador AVD**
+  - Próximo passo: baixar APK MTZ Tester, iniciar `dracula_hyperos3_test`, rodar `python3 -m src.cli_main apply output/Dracula_HyperOS3.mtz`
+  - Arquivo de referência: `sprints/SPRINT-HYP-7-validacao.md`
+  - Tempo estimado: 2-4 horas
+  - Desbloqueado por: HYP-6 concluída em 2026-04-16
 
 - [ ] **HYP-3 — Criar `docs/MAPA_ANDROID.md`** (ainda paralelizável)
   - 30 mapeamentos iniciais Linux reverse-DNS → Android package
@@ -106,3 +105,4 @@ Ideias que não entram na v0.1.0 mas valem guardar.
 - **2026-04-16**: HYP-4.5 **resolvida via Abordagem D** — adotado Hyper Glass como `Base_HyperOS3_Limpa.mtz` (37 arquivos, zero erros); `bypass_mtz.py` mantido como fallback. HYP-4 desbloqueada.
 - **2026-04-16**: HYP-4 **concluída** — unpack com descida em containers, pack com ZIP_STORED, xml_parser com lxml. 11 testes verdes. Roundtrip preserva 100% dos SHA256.
 - **2026-04-16**: HYP-5 **concluída** — 4 injetores (systemui, home, lockscreen, boot). Pipeline end-to-end gera Dracula_HyperOS3_teste.mtz com 239 cores substituídas em plugin, 23 backgrounds Liquid Glass, 911 cores no lockscreen. 33 testes verdes. HYP-6 é a nova crítica.
+- **2026-04-16**: HYP-6 **concluída** — CLI Click + Rich com 8 subcomandos (build/dissect/baixar-base/diff/apply/preview/portar-icones/info). `scripts/build.sh` wrapper de venv. 41 testes verdes. `python3 -m src.cli_main build` gera `.mtz` com progress bars e tabela. HYP-7 (validação em AVD) é a nova crítica.

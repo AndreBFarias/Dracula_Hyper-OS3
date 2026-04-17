@@ -12,7 +12,7 @@ Este documento é o índice mestre das sprints do Dracula_Hyper-OS3. Mostra o es
 | HYP-4 | Core `unpack/pack` + `xml_parser` | **Concluída** | [sprints/SPRINT-HYP-4-core.md](sprints/SPRINT-HYP-4-core.md) |
 | **HYP-4.5** | **Bypass do ZIP protegido** | **Resolvida via Abordagem D** | [sprints/SPRINT-HYP-4.5-bypass-mtz.md](sprints/SPRINT-HYP-4.5-bypass-mtz.md) |
 | HYP-5 | Injetores (systemui, home, lockscreen, boot) | **Concluída** | [sprints/SPRINT-HYP-5-injetores.md](sprints/SPRINT-HYP-5-injetores.md) |
-| HYP-6 | CLI Rich + Click | Pendente | [sprints/SPRINT-HYP-6-cli.md](sprints/SPRINT-HYP-6-cli.md) |
+| HYP-6 | CLI Rich + Click | **Concluída** | [sprints/SPRINT-HYP-6-cli.md](sprints/SPRINT-HYP-6-cli.md) |
 | HYP-7 | Validação em dispositivo/emulador | Pendente | [sprints/SPRINT-HYP-7-validacao.md](sprints/SPRINT-HYP-7-validacao.md) |
 | HYP-8 | Release v0.1.0 + GitHub | Parcial | [sprints/SPRINT-HYP-8-release.md](sprints/SPRINT-HYP-8-release.md) |
 | HYP-9 | CI (ruff/mypy/pytest) — opcional | Backlog | [sprints/SPRINT-HYP-9-ci.md](sprints/SPRINT-HYP-9-ci.md) |
@@ -40,7 +40,9 @@ HYP-1 (bootstrap)  [CONCLUÍDA]
    │                        │
    │                        └──> HYP-5 (injetores)  [CONCLUÍDA 2026-04-16]
    │                                │
-   │                                └──> HYP-6 (CLI)  [desbloqueada — próxima]
+   │                                └──> HYP-6 (CLI)  [CONCLUÍDA 2026-04-16]
+   │                                        │
+   │                                        └──> HYP-7 (validação)  [desbloqueada — próxima]
    │                                        │
    │                                        └──> HYP-7 (validação)
    │                                                │

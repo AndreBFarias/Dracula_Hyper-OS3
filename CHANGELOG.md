@@ -3,6 +3,26 @@
 Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) + SemVer.
 
+## [Não lançado] — Sprint HYP-6 concluída
+
+### Adicionado
+- `src/cli_main.py` — CLI Click com 8 subcomandos e feedback Rich (Panel, Progress, Table):
+  - `build` — pipeline completo unpack → injetores → pack, com progress bar de 5 etapas e tabela de resumo.
+  - `dissect` — wrapper de `scripts/dissecar_mtz.py`.
+  - `baixar-base` — wrapper de `scripts/baixar_temas_hyperos.py`.
+  - `diff` — comparação estrutural entre dois `.mtz` (arquivos, tamanhos, CRC).
+  - `apply` — `adb push` para `/sdcard/Themes/` no dispositivo/emulador.
+  - `preview` — abre o mockup HTML no navegador.
+  - `portar-icones` — placeholder para HYP-3 (aviso claro enquanto pendente).
+  - `info` — SHA256, tamanho, contagem STORED/total.
+- `scripts/build.sh` — wrapper shell que cria `.venv` em idempotente, instala `requirements.txt` e chama a CLI.
+- `tests/test_cli.py` — 8 testes usando `click.testing.CliRunner`: help, version, info, diff, build dry-run, build end-to-end gerando MTZ válido, dissect falha em arquivo inexistente, apply orienta quando não há ADB.
+
+### Verificação
+- `pytest tests/` → 41/41 passando.
+- `python3 -m src.cli_main build --saida output/cli_teste.mtz` gera `.mtz` de 31.27 MB com 37 entradas / 22 containers / 100% STORED.
+- Visual Rich: Panel colorido com metadados, Progress bar animada nas 5 etapas, tabela de resumo final, mensagens de status em verde/amarelo conforme estado.
+
 ## [Não lançado] — Sprint HYP-5 concluída
 
 ### Adicionado
