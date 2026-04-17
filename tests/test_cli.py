@@ -125,9 +125,27 @@ def test_dissect_em_mtz_nao_existente_falha(
     assert result.exit_code != 0
 
 
-def test_apply_sem_adb_orienta(runner: CliRunner, tmp_path: Path) -> None:
+def test_apply_sem_adb_orienta(
+    runner: CliRunner, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     mtz_fake = tmp_path / "fake.mtz"
     with zipfile.ZipFile(mtz_fake, "w") as zf:
         zf.writestr("description.xml", "<theme/>")
+
+    class FakeCompleted:
+        stdout = "List of devices attached\n\n"
+        stderr = ""
+        returncode = 0
+
+    import subprocess
+
+    def fake_run(*args: object, **kwargs: object) -> FakeCompleted:
+        return FakeCompleted()
+
+    monkeypatch.setattr(subprocess, "run", fake_run)
     result = runner.invoke(cli, ["apply", str(mtz_fake)])
-    assert "dispositivo" in result.output.lower() or "emulator" in result.output.lower()
+    assert result.exit_code != 0
+    assert (
+        "dispositivo" in result.output.lower()
+        or "emulator" in result.output.lower()
+    )

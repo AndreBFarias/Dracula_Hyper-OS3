@@ -288,7 +288,7 @@ def apply(mtz: Path) -> None:
     )
 
 
-@cli.command(help="Abre o mockup HTML Dracula no navegador.")
+@cli.command(help="Abre o mockup HTML Dracula (launcher generico) no navegador.")
 def preview() -> None:
     mockup = Path("output/mockup.html")
     if not mockup.is_file():
@@ -296,6 +296,33 @@ def preview() -> None:
         subprocess.run(["python3", "scripts/gerar_mockup_html.py"], check=True)
     subprocess.Popen(["xdg-open", str(mockup)])
     console.print(f"[green]Abrindo[/] {mockup}")
+
+
+@cli.command(
+    "preview-mtz",
+    help="Gera preview HTML de um .mtz real (cores extraidas, wallpapers, icones).",
+)
+@click.argument("mtz", type=click.Path(exists=True, path_type=Path))
+@click.option(
+    "--saida",
+    type=click.Path(path_type=Path),
+    default=Path("output/preview_mtz.html"),
+    show_default=True,
+)
+@click.option("--abrir/--no-abrir", default=True, help="Abre no navegador.")
+def preview_mtz(mtz: Path, saida: Path, abrir: bool) -> None:
+    resultado = subprocess.run(
+        ["python3", "scripts/gerar_preview_mtz.py", str(mtz), "--saida", str(saida)],
+        capture_output=True,
+        text=True,
+    )
+    if resultado.returncode != 0:
+        console.print(f"[red]Erro:[/] {resultado.stderr}")
+        sys.exit(resultado.returncode)
+    console.print(f"[green]Preview gerado:[/] {saida}")
+    if abrir:
+        subprocess.Popen(["xdg-open", str(saida)])
+        console.print("[cyan]Abrindo no navegador...[/]")
 
 
 @cli.command("portar-icones", help="Copia PNGs do Dracula_OS-Theme (Linux) para o projeto.")
