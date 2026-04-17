@@ -12,11 +12,17 @@ Cada item abaixo deve ter contexto suficiente para ser atacado sem pensar. Se pe
 
 ### Crítica (bloqueia o resto do projeto)
 
-- [ ] **HYP-7 — Validar tema gerado no emulador AVD**
-  - Próximo passo: baixar APK MTZ Tester, iniciar `dracula_hyperos3_test`, rodar `python3 -m src.cli_main apply output/Dracula_HyperOS3.mtz`
-  - Arquivo de referência: `sprints/SPRINT-HYP-7-validacao.md`
-  - Tempo estimado: 2-4 horas
-  - Desbloqueado por: HYP-6 concluída em 2026-04-16
+- [ ] **HYP-8 — Release v0.1.0-alpha no GitHub**
+  - Próximo passo: tag + `output/Dracula_HyperOS3_v0.1.0-alpha.mtz` como asset + README com links do preview HTML
+  - Arquivo de referência: `sprints/SPRINT-HYP-8-release.md`
+  - Tempo estimado: 1 hora
+  - Desbloqueado por: HYP-3, HYP-4, HYP-4.5, HYP-5, HYP-6 concluídas
+
+### Aguardando rota de validação
+
+- [ ] **HYP-7 — Validar em Xiaomi real**
+  - Bloqueado por 4 camadas de proteção HyperOS Global (ver `docs/VALIDACAO_XIAOMI.md`)
+  - Gatilhos: root no celular, Mi Account região China, ou acesso a celular Android secundário
 
 - [ ] **HYP-3 — Criar `docs/MAPA_ANDROID.md`** (ainda paralelizável)
   - 30 mapeamentos iniciais Linux reverse-DNS → Android package
@@ -106,3 +112,5 @@ Ideias que não entram na v0.1.0 mas valem guardar.
 - **2026-04-16**: HYP-4 **concluída** — unpack com descida em containers, pack com ZIP_STORED, xml_parser com lxml. 11 testes verdes. Roundtrip preserva 100% dos SHA256.
 - **2026-04-16**: HYP-5 **concluída** — 4 injetores (systemui, home, lockscreen, boot). Pipeline end-to-end gera Dracula_HyperOS3_teste.mtz com 239 cores substituídas em plugin, 23 backgrounds Liquid Glass, 911 cores no lockscreen. 33 testes verdes. HYP-6 é a nova crítica.
 - **2026-04-16**: HYP-6 **concluída** — CLI Click + Rich com 8 subcomandos (build/dissect/baixar-base/diff/apply/preview/portar-icones/info). `scripts/build.sh` wrapper de venv. 41 testes verdes. `python3 -m src.cli_main build` gera `.mtz` com progress bars e tabela. HYP-7 (validação em AVD) é a nova crítica.
+- **2026-04-16**: Tentativa HYP-7 validação em Xiaomi real documentou 4 camadas de proteção HyperOS 3 Global (`docs/VALIDACAO_XIAOMI.md`). Bloqueada sem root/Mi China. Pivoteamos para `preview-mtz` HTML autocontido.
+- **2026-04-16**: HYP-3 **concluída** — `scripts/portar_icones_do_linux.py` + `docs/MAPA_ANDROID.md` com 30 mapeamentos. 12 ícones Dracula portados (21 substituições com 3 densidades). `scripts/gerar_preview_mtz.py` extrai cores reais, inclui logo e 219 ícones Dracula, pareamento heurístico HyperOS↔Dracula. 46 testes verdes. MTZ final: `Dracula_HyperOS3_v0.1.0-alpha.mtz` (31.64 MB). HYP-8 (release) é a próxima.

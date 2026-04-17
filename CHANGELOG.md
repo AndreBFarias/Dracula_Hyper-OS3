@@ -3,6 +3,25 @@
 Todas as mudanças notáveis deste projeto são documentadas neste arquivo.
 Formato: [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/) + SemVer.
 
+## [Não lançado] — Sprint HYP-3 concluída + HYP-7 parcial
+
+### Adicionado
+- `scripts/portar_icones_do_linux.py` — lê `docs/MAPA_ANDROID.md` e copia PNGs do `~/Desenvolvimento/Dracula_OS-Theme/dist/icons/Dracula-Icones/256x256/apps/` para `incoming_assets/icons_app/<package>.png` redimensionando para 192×192 (padrão MIUI) via Pillow.
+- `docs/MAPA_ANDROID.md` — 30 mapeamentos iniciais Linux reverse-DNS → Android package (browsers, comunicação, streaming, Google apps, MIUI stock).
+- `tests/test_portar_icones.py` — 5 testes cobrindo leitura do mapa, redimensionamento, fonte ausente, integração, dry-run.
+- `scripts/gerar_preview_mtz.py` — preview HTML autocontido extraindo cores reais do `.mtz`, com logo Dracula, 219 ícones do ecossistema Linux, pareamento heurístico HyperOS ↔ Dracula, wallpapers, previews e simulação SystemUI.
+- `src/cli_main.py`: +subcomando `preview-mtz <mtz>` com `--abrir/--no-abrir`.
+- `docs/VALIDACAO_XIAOMI.md` — mapa técnico das 4 camadas de proteção HyperOS 3 Global descobertas ao tentar aplicar `.mtz` em dispositivo real. Base para HYP-7+ (bypass via root/Magisk, Mi Account China, ou intent hook).
+
+### Verificação
+- `pytest tests/` → **46/46 verdes em 4.5s**.
+- Pipeline completo via CLI: `python3 -m src.cli_main build` →
+  `output/Dracula_HyperOS3_v0.1.0-alpha.mtz` (31.64 MB, 37/37 STORED).
+- Porta real: 12 ícones Dracula → 21 substituições (7 pacotes × 3 densidades).
+
+### Bloqueado em
+- **HYP-7 (validação em Xiaomi real)** — sem root nem Mi Account China, aplicação no dispositivo é impossível. Validação intermediária via `preview-mtz` (HTML autocontido) cobre ~80% visual.
+
 ## [Não lançado] — Sprint HYP-6 concluída
 
 ### Adicionado
