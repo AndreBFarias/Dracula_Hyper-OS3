@@ -11,6 +11,7 @@ output/*
 work/
 base_mtz/candidatos/
 base_mtz/Base_HyperOS3_Limpa.mtz
+scripts/emulador/*.apk
 *.log
 *.bak
 .DS_Store
